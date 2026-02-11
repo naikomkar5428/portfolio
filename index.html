@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Omkar Rajiv Naik - Software Engineer | Full Stack Developer | AI Enthusiast. Portfolio showcasing projects, skills, and experience.">
+    <meta name="keywords" content="Software Engineer, Full Stack Developer, AI, Python, Java, React, Portfolio">
+    <meta name="author" content="Omkar Rajiv Naik">
+    <title>Omkar Naik - Software Engineer Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Particle Background -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Floating Resume Download Button -->
+    <a href="OMKAR__NAIK__RESUME.pdf" download class="floating-resume-btn" title="Download Resume">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+            <polyline points="7 10 12 15 17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+        </svg>
+        <span>Resume</span>
+    </a>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">Omkar<span class="accent">.</span></a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#certifications" class="nav-link">Certifications</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="hero-greeting">Hi, I'm</p>
+                <h1 class="hero-name">Omkar Naik</h1>
+                <div class="hero-title-container">
+                    <span class="hero-title-static">I'm a </span>
+                    <span class="hero-title-dynamic" id="dynamicTitle"></span>
+                    <span class="cursor">|</span>
+                </div>
+                <p class="hero-description">
+                    Passionate software engineer specializing in full-stack development and AI-driven solutions.
+                    I transform complex challenges into elegant, scalable applications that make a real impact.
+                    Let's build something extraordinary together.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Get in Touch</a>
+                    <a href="OMKAR__NAIK__RESUME.pdf" download class="btn btn-secondary">Download Resume</a>
+                </div>
+                <div class="hero-socials">
+                    <a href="https://linkedin.com/in/omkarnaik45" target="_blank" rel="noopener noreferrer"
+                        class="social-link" aria-label="LinkedIn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                                fill="currentColor" />
+                        </svg>
+                    </a>
+                    <a href="https://github.com/naikomkar5428" target="_blank" rel="noopener noreferrer"
+                        class="social-link" aria-label="GitHub">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                                fill="currentColor" />
+                        </svg>
+                    </a>
+                    <a href="mailto:omkarnaik9113@gmail.com" class="social-link" aria-label="Email">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"
+                                fill="currentColor" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image-container">
+                <img src="profile.png" alt="Omkar Rajiv Naik" class="profile-image">
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Crafting Digital Excellence</h3>
+                    <p>
+                        As an aspiring software engineer, I bring a unique blend of technical expertise and creative
+                        problem-solving
+                        to every project. With a strong command of Java, Python, SQL, and modern web technologies, I
+                        specialize in
+                        building intelligent, scalable applications that solve real-world challenges.
+                    </p>
+                    <p style="margin-top: 1rem; color: var(--text-secondary);">
+                        My journey in software development is driven by curiosity and a relentless pursuit of
+                        innovation. From AI-powered
+                        systems to full-stack web applications, I thrive in collaborative environments where
+                        cutting-edge technology
+                        meets meaningful impact.
+                    </p>
+                </div>
+                <div class="education-timeline">
+                    <h3>Education</h3>
+                    <div class="timeline">
+                        <div class="timeline-item fade-in">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content glass-card">
+                                <span class="timeline-year">2022 – 2026</span>
+                                <h4>Alva's Institute of Engineering & Technology</h4>
+                                <p class="timeline-degree">B.E. in Information Science and Engineering</p>
+                                <p class="timeline-score">CGPA: <strong>8.3</strong></p>
+                            </div>
+                        </div>
+                        <div class="timeline-item fade-in">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content glass-card">
+                                <span class="timeline-year">2020 – 2022</span>
+                                <h4>Shivanand PU College, Kagwad</h4>
+                                <p class="timeline-degree">Pre-University Education</p>
+                                <p class="timeline-score">Percentage: <strong>81.66%</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section">
+        <div class="container">
+            <h2 class="section-title">Work Experience</h2>
+            <div class="experience-grid">
+                <div class="experience-card glass-card fade-in">
+                    <div class="experience-header">
+                        <div>
+                            <h3>Full Stack Developer Intern</h3>
+                            <p class="company">VithSutra Technologies Pvt. Ltd.</p>
+                        </div>
+                        <span class="duration">Aug – Dec 2025</span>
+                    </div>
+                    <ul class="experience-list">
+                        <li>Architected and delivered responsive web applications using React.js, JavaScript, HTML, and
+                            CSS, enhancing user experience across multiple platforms</li>
+                        <li>Optimized component architecture and performance, resulting in faster load times and
+                            improved application scalability</li>
+                        <li>Led the maintenance and continuous improvement of the official AIET website, managing
+                            WordPress CMS and implementing regular feature updates</li>
+                    </ul>
+                    <div class="tech-tags">
+                        <span class="tag">React.js</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">WordPress</span>
+                        <span class="tag">HTML/CSS</span>
+                    </div>
+                </div>
+                <div class="experience-card glass-card fade-in">
+                    <div class="experience-header">
+                        <div>
+                            <h3>Software Development Intern</h3>
+                            <p class="company">Bluestock Fintech</p>
+                        </div>
+                        <span class="duration">Apr – May 2025</span>
+                    </div>
+                    <ul class="experience-list">
+                        <li>Engineered reusable, responsive UI components using React.js and Tailwind CSS, accelerating
+                            development velocity and maintaining design consistency</li>
+                        <li>Collaborated within Agile sprint cycles, leveraging GitHub Projects for seamless version
+                            control and team coordination</li>
+                        <li>Contributed to production-grade codebases by adhering to industry best practices, code
+                            standards, and rigorous code review processes</li>
+                    </ul>
+                    <div class="tech-tags">
+                        <span class="tag">React.js</span>
+                        <span class="tag">Tailwind CSS</span>
+                        <span class="tag">GitHub</span>
+                        <span class="tag">Agile</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card glass-card fade-in">
+                    <div class="project-icon">🎭</div>
+                    <h3>DeepFake Detection System</h3>
+                    <p class="project-description">
+                        Advanced deep learning system leveraging CNN architecture with PyTorch to detect manipulated
+                        media with high accuracy.
+                        Features real-time video processing via OpenCV and an intuitive React interface, supporting both
+                        local files and YouTube URLs
+                        for comprehensive deepfake analysis.
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">PyTorch</span>
+                        <span class="tag">OpenCV</span>
+                        <span class="tag">React</span>
+                    </div>
+                    <ul class="project-features">
+                        <li>CNN-based classification model</li>
+                        <li>Video frame extraction & processing</li>
+                        <li>YouTube URL support</li>
+                        <li>Real-time predictions</li>
+                    </ul>
+                </div>
+                <div class="project-card glass-card fade-in">
+                    <div class="project-icon">🤖</div>
+                    <h3>Offline LLM Chatbot</h3>
+                    <p class="project-description">
+                        Privacy-first chatbot application running entirely offline using locally hosted Large Language
+                        Models through Ollama.
+                        Features an elegant Streamlit interface with context-aware multi-turn conversations, delivering
+                        intelligent responses
+                        without requiring internet connectivity.
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Streamlit</span>
+                        <span class="tag">Ollama</span>
+                        <span class="tag">LLM</span>
+                    </div>
+                    <ul class="project-features">
+                        <li>Local LLM execution</li>
+                        <li>No internet required</li>
+                        <li>Multi-turn conversations</li>
+                        <li>Low-latency responses</li>
+                    </ul>
+                </div>
+                <div class="project-card glass-card fade-in">
+                    <div class="project-icon">📚</div>
+                    <h3>Online Book Store</h3>
+                    <p class="project-description">
+                        Full-featured e-commerce platform built on the MERN stack, offering seamless book browsing and
+                        purchasing experiences.
+                        Implements JWT-based authentication, real-time shopping cart management, and robust REST APIs,
+                        demonstrating
+                        end-to-end full-stack development expertise.
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tag">MongoDB</span>
+                        <span class="tag">Express</span>
+                        <span class="tag">React</span>
+                        <span class="tag">Node.js</span>
+                    </div>
+                    <ul class="project-features">
+                        <li>JWT authentication</li>
+                        <li>Real-time cart system</li>
+                        <li>Order management</li>
+                        <li>REST API design</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category glass-card fade-in">
+                    <h3>Programming Languages</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>Java</span>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>Python</span>
+                            <span class="skill-percentage">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>JavaScript</span>
+                            <span class="skill-percentage">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>SQL</span>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="90"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category glass-card fade-in">
+                    <h3>Web Technologies</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>HTML/CSS</span>
+                            <span class="skill-percentage">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>React.js</span>
+                            <span class="skill-percentage">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>Tailwind CSS</span>
+                            <span class="skill-percentage">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="80"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category glass-card fade-in">
+                    <h3>Tools & Technologies</h3>
+                    <div class="tools-grid">
+                        <div class="tool-item">MySQL</div>
+                        <div class="tool-item">GitHub</div>
+                        <div class="tool-item">VS Code</div>
+                        <div class="tool-item">Cursor</div>
+                        <div class="tool-item">WordPress</div>
+                        <div class="tool-item">PyTorch</div>
+                        <div class="tool-item">OpenCV</div>
+                        <div class="tool-item">Node.js</div>
+                    </div>
+                </div>
+                <div class="skill-category glass-card fade-in">
+                    <h3>Domains</h3>
+                    <div class="domains-list">
+                        <div class="domain-item">
+                            <span class="domain-icon">💻</span>
+                            <span>Software Development</span>
+                        </div>
+                        <div class="domain-item">
+                            <span class="domain-icon">🤖</span>
+                            <span>AI-Based Web Applications</span>
+                        </div>
+                        <div class="domain-item">
+                            <span class="domain-icon">🌐</span>
+                            <span>Full Stack Development</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="section">
+        <div class="container">
+            <h2 class="section-title">Certifications & Achievements</h2>
+            <div class="certifications-grid">
+                <div class="cert-card glass-card fade-in">
+                    <div class="cert-icon">🎓</div>
+                    <h3>Programming in Java</h3>
+                    <p class="cert-issuer">NPTEL</p>
+                </div>
+                <div class="cert-card glass-card fade-in">
+                    <div class="cert-icon">📊</div>
+                    <h3>Data Structures and Applications</h3>
+                    <p class="cert-issuer">CodeChef</p>
+                </div>
+                <div class="cert-card glass-card fade-in">
+                    <div class="cert-icon">🗄️</div>
+                    <h3>SQL and Databases</h3>
+                    <p class="cert-issuer">Infosys Springboard</p>
+                </div>
+                <div class="cert-card glass-card fade-in">
+                    <div class="cert-icon">⚛️</div>
+                    <h3>Developing Front-End Apps with React</h3>
+                    <p class="cert-issuer">IBM</p>
+                </div>
+                <div class="cert-card glass-card fade-in">
+                    <div class="cert-icon">🏆</div>
+                    <h3>SYMBIOT Hackathon</h3>
+                    <p class="cert-issuer">VVCE Mysuru</p>
+                </div>
+                <div class="cert-card glass-card fade-in">
+                    <div class="cert-icon">🏆</div>
+                    <h3>SAP Hackathon</h3>
+                    <p class="cert-issuer">Participant</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info fade-in">
+                    <h3>Let's Connect</h3>
+                    <p>Have a project in mind or just want to chat about technology? I'm always excited to discuss new
+                        opportunities,
+                        collaborate on innovative ideas, or explore how we can create something amazing together. Drop
+                        me a message!</p>
+                    <div class="contact-details">
+                        <a href="mailto:omkarnaik9113@gmail.com" class="contact-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"
+                                    fill="currentColor" />
+                            </svg>
+                            <span>omkarnaik9113@gmail.com</span>
+                        </a>
+                        <a href="tel:+918431544878" class="contact-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M20 22.621l-3.521-6.795c-.008.004-1.974.97-2.064 1.011-2.24 1.086-6.799-7.82-4.609-8.994l2.083-1.026-3.493-6.817-2.106 1.039c-7.202 3.755 4.233 25.982 11.6 22.615.121-.055 2.102-1.029 2.11-1.033z"
+                                    fill="currentColor" />
+                            </svg>
+                            <span>+91-8431544878</span>
+                        </a>
+                        <a href="https://linkedin.com/in/omkarnaik45" target="_blank" rel="noopener noreferrer"
+                            class="contact-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                                    fill="currentColor" />
+                            </svg>
+                            <span>linkedin.com/in/omkarnaik45</span>
+                        </a>
+                        <a href="https://github.com/naikomkar5428" target="_blank" rel="noopener noreferrer"
+                            class="contact-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                                    fill="currentColor" />
+                            </svg>
+                            <span>github.com/naikomkar5428</span>
+                        </a>
+                    </div>
+                </div>
+                <form class="contact-form glass-card fade-in" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                    <div class="form-message" id="formMessage"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="currentYear"></span> Omkar Rajiv Naik. All rights reserved.</p>
+            <p class="footer-location">📍 Belagavi, India</p>
+            <a href="OMKAR__NAIK__RESUME.pdf" download class="footer-resume-link">
+                📄 Download Resume
+            </a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
